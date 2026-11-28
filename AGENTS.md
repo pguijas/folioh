@@ -59,10 +59,10 @@ The fixtures and tests pin the exact shapes; the guides describe them for users.
 - `docs.yaml` keys and validation, sidebar order, search, feedback, branding, gated features: `docs/guide/configuration.md`
 - Commands (`build`, `serve`, `init`, `coverage`, `roadmap`, `--update`), watching, incremental builds, the workspace lock: `docs/guide/cli.md`, `docs/guide/troubleshooting.md`
 - Source readers (Python, JavaScript, Rust) and exclusions: `docs/guide/languages.md`; docstrings: `docs/guide/docstrings.md`; API pages: `docs/guide/api-reference.md`
-- Pipeline, crate boundaries, Markdown mirrors, LLM indexes, the authoring contract: `docs/guide/architecture.md`
+- Pipeline, crate boundaries, Markdown mirrors, LLM indexes: `docs/guide/architecture.md`
 - Components: `docs/guide/components/`; presets and the theme gallery: `docs/guide/components/theme-configurator.md`
 - Theme packages, custom templates, personalization: `docs/guide/theming/`
-- Landing, roadmap, openapi and the plugin interface: `docs/guide/plugins/`
+- Landing, roadmap, openapi, the plugin interface and the authoring contract: `docs/guide/plugins/`
 - Deploy targets, base paths, branch previews, generated CI: `docs/guide/deployment/`
 - Repository layout, tests, goldens, the template, CI and releasing: `docs/guide/developing.md`
 - Migration from Sphinx and route aliases: `docs/guide/migration.md`
@@ -78,7 +78,7 @@ Rules the guides do not show and the code must keep:
 - **Generated output never overwrites user pages.** Route collisions fail before any write; warm-build sweeps remove only files whose recorded content hash still matches.
 - **Workspace lock.** Lock and owner files sit beside `.build/`, not inside it; recovery never trusts PID liveness or deletes a live holder's lock. Signal handlers only set atomic flags and are scoped to the serve session or init prompt.
 - **Plugin interface.** `Plugin::name` and `Plugin::config_keys` return owned values; the extension-registry types round-trip through JSON keeping `IndexMap` order. MDX contract membership is an explicit flag on a component definition, never inferred from props. Link checking and link rewriting share one file-relative path calculation.
-- **Template.** Component-family CSS (`template/app/styles/*.css`) is keyed on `html[data-folioh-preset="<id>"]`; only the callout tone variables, the base Kbd/Marker/Term look, the floating feedback button and the hidden `code-block-language` label apply to every preset. ThemeGallery is the only theme control and curates presets by object identity. Only a bundled icon marked `data-folioh-icon` gets preset artwork. Nextra class names are looked up only in `template/lib/nextra-dom.ts`; the mobile drawer switches at Nextra's `md` (`width < 48rem` in CSS and JS, never a px query). Folioh's own product links live only in `theme/folioh-site/`. Adapted third-party code keeps its attribution (`THIRD-PARTY-NOTICES.md`).
+- **Template.** Component-family CSS (`template/app/styles/{shell,callout,disclosure,code,shapes,surfaces,components}.css`) is keyed on `html[data-folioh-preset="<id>"]`; only the callout tone variables, the base Kbd/Marker/Term look, the floating feedback button and the hidden `code-block-language` label apply to every preset. ThemeGallery is the only theme control and curates presets by object identity. Only a bundled icon marked `data-folioh-icon` gets preset artwork. Nextra class names are looked up only in `template/lib/nextra-dom.ts`; the mobile drawer switches at Nextra's `md` (`width < 48rem` in CSS and JS, never a px query). Folioh's own product links live only in `theme/folioh-site/`. Adapted cojeev and Omarchy code keeps its attribution (`THIRD-PARTY-NOTICES.md`).
 
 ## Key Decisions
 
